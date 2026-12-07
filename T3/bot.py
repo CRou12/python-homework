@@ -23,7 +23,7 @@ def safe_moves(state: State, me: int) -> list[Direction]:
             not_me = (me+1)%2
             moves = (move,state.snakes[not_me].direction)
         else:
-            moves = (move)
+            moves = (move,)
         next_step = step(state,moves)
         alive = next_step.snakes[me].alive
         if alive and not is_reverse(move,state.snakes[me].direction):
@@ -67,7 +67,17 @@ def distances(state: State, start: Tile) -> dict[Tile, int]:
 
 def first_step(state: State, start: Tile, goal: Tile) -> Direction | None:
     """La première direction d'un plus court chemin de `start` à `goal`, ou None."""
-    raise NotImplementedError("étape 6")
+    dir = {}
+    file = deque([])
+    for neighbour in neighbours(state,start):
+        file.append(neighbour[1])
+        dir[neighbour[1]]=neighbour[0] 
+
+    while len(file)!=0:
+        tile = file.popleft()
+        for neighbour in neighbours(state,tile):
+            if neighbour[1] not in dir:
+                dir[neighbour[1]]=dir[tile]
 
 
 def move(state: State, me: int) -> Direction:
