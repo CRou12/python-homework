@@ -58,9 +58,9 @@ def distances(state: State, start: Tile) -> dict[Tile, int]:
     while len(file)!=0:
         tile = file.popleft()
         for neighbour in neighbours(state,tile):
-            if neighbour not in dist:
-                dist[neighbour] = dist[tile] + 1
-                file.append(neighbour)
+            if neighbour[1] not in dist:
+                dist[neighbour[1]] = dist[tile] + 1
+                file.append(neighbour[1])
     return dist
 
 
