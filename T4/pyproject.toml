@@ -1,0 +1,16 @@
+[project]
+name = "t4-reglages"
+version = "0.1.0"
+description = "T4 – des bots fabriqués par une fonction, et leurs réglages"
+requires-python = ">=3.12"
+dependencies = ["pygame-ce>=2.5"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
